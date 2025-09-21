@@ -1,18 +1,18 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/02032da4af073d0f6110540c8677f16d4be0117f";
+    nixpkgs.url = "github:meta-introspector/nixpkgs?ref=feature/CRQ-016-nixify";
     flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-      inputs.nixpkgs-lib.url = "github:NixOS/nixpkgs/02032da4af073d0f6110540c8677f16d4be0117f?dir=lib";
+      url = "github:meta-introspector/flake-parts?ref=feature/CRQ-016-nixify";
+      inputs.nixpkgs-lib.url = "github:meta-introspector/nixpkgs?ref=feature/CRQ-016-nixify?dir=lib";
     };
-    systems.url = "github:nix-systems/default";
+    systems.url = "github:meta-introspector/default?ref=feature/CRQ-016-nixify";
     devshell = {
-      url = "github:deemp/devshell";
+      url = "github:meta-introspector/devshell?ref=feature/CRQ-016-nixify";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.inputs.systems.follows = "systems";
     };
     treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
+      url = "github:meta-introspector/treefmt-nix?ref=feature/CRQ-016-nixify";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
